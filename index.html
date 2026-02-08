@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Amit! 🎉</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow-x: hidden;
+            background: #0a0a0a;
+            min-height: 100vh;
+            position: relative;
+            transition: background-color 0.3s ease;
+        }
+
+        body.flash-1 {
+            background: #ff00ff;
+        }
+
+        body.flash-2 {
+            background: #00ffff;
+        }
+
+        body.flash-3 {
+            background: #ffff00;
+        }
+
+        body.flash-4 {
+            background: #ff0080;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+            z-index: 2;
+        }
+
+        header {
+            text-align: center;
+            padding: 40px 20px;
+            animation: fadeInDown 1s ease-out;
+        }
+
+        h1 {
+            font-size: clamp(2rem, 8vw, 5rem);
+            color: #fff;
+            text-shadow: 
+                0 0 10px #ff00ff,
+                0 0 20px #ff00ff,
+                0 0 30px #ff00ff,
+                0 0 40px #ff00ff,
+                0 0 70px #ff00ff,
+                0 0 80px #ff00ff,
+                0 0 100px #ff00ff;
+            margin-bottom: 10px;
+            animation: bounceIn 1.5s ease-out, neonPulse 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes neonPulse {
+            0% {
+                text-shadow: 
+                    0 0 10px #ff00ff,
+                    0 0 20px #ff00ff,
+                    0 0 30px #ff00ff,
+                    0 0 40px #ff00ff,
+                    0 0 70px #ff00ff,
+                    0 0 80px #ff00ff,
+                    0 0 100px #ff00ff;
+            }
+            100% {
+                text-shadow: 
+                    0 0 5px #ff00ff,
+                    0 0 10px #ff00ff,
+                    0 0 15px #ff00ff,
+                    0 0 20px #ff00ff,
+                    0 0 35px #ff00ff,
+                    0 0 40px #ff00ff,
+                    0 0 50px #ff00ff;
+            }
+        }
+
+        .subtitle {
+            font-size: clamp(4.2rem, 4vw, 2rem);
+            color: #00ffff;
+            text-shadow: 
+                0 0 10px #00ffff,
+                0 0 20px #00ffff,
+                0 0 30px #00ffff,
+                0 0 40px #00ffff;
+            animation: fadeIn 2s ease-out, neonPulseCyan 1.5s ease-in-out infinite alternate;
+        }
+
+        @keyframes neonPulseCyan {
+            0% {
+                text-shadow: 
+                    0 0 10px #00ffff,
+                    0 0 20px #00ffff,
+                    0 0 30px #00ffff,
+                    0 0 40px #00ffff;
+            }
+            100% {
+                text-shadow: 
+                    0 0 5px #00ffff,
+                    0 0 10px #00ffff,
+                    0 0 15px #00ffff,
+                    0 0 20px #00ffff;
+            }
+        }
+
+        .cake-section {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 40px 0;
+            animation: fadeInUp 1.5s ease-out;
+        }
+
+        .cake {
+            position: relative;
+            width: 200px;
+            height: 250px;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .cake:hover {
+            transform: scale(1.05);
+        }
+
+        .cake-layer {
+            position: absolute;
+            width: 100%;
+            height: 60px;
+            background: linear-gradient(to bottom, #ff00ff, #ff0080);
+            border-radius: 10px;
+            box-shadow: 
+                0 0 20px #ff00ff,
+                0 0 30px #ff00ff,
+                0 4px 8px rgba(255, 0, 255, 0.5),
+                inset 0 0 20px rgba(255, 255, 255, 0.2);
+            border: 2px solid #ff00ff;
+        }
+
+        .layer-1 {
+            bottom: 0;
+            width: 100%;
+        }
+
+        .layer-2 {
+            bottom: 55px;
+            width: 85%;
+            left: 7.5%;
+            background: linear-gradient(to bottom, #00ffff, #00cccc);
+            box-shadow: 
+                0 0 20px #00ffff,
+                0 0 30px #00ffff,
+                0 4px 8px rgba(0, 255, 255, 0.5),
+                inset 0 0 20px rgba(255, 255, 255, 0.2);
+            border: 2px solid #00ffff;
+        }
+
+        .layer-3 {
+            bottom: 110px;
+            width: 70%;
+            left: 15%;
+            background: linear-gradient(to bottom, #ffff00, #ffcc00);
+            box-shadow: 
+                0 0 20px #ffff00,
+                0 0 30px #ffff00,
+                0 4px 8px rgba(255, 255, 0, 0.5),
+                inset 0 0 20px rgba(255, 255, 255, 0.2);
+            border: 2px solid #ffff00;
+        }
+
+        .candle {
+            position: absolute;
+            top:10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 12px;
+            height: 50px;
+            background: linear-gradient(to bottom, #fff, #ffff00);
+            border-radius: 2px;
+            box-shadow: 
+                0 0 10px #ffff00,
+                0 2px 4px rgba(255, 255, 0, 0.5);
+            border: 1px solid #ffff00;
+        }
+
+        .flame {
+            position: absolute;
+            top: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 20px;
+            height: 30px;
+            background: radial-gradient(ellipse at center, #ffff00 0%, #ff6b00 50%, #ff0000 100%);
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            animation: flicker 0.3s infinite alternate;
+            box-shadow: 
+                0 0 20px #ffff00,
+                0 0 30px #ff6b00,
+                0 0 40px #ff0000;
+        }
+
+        .flame.blown {
+            animation: blowOut 0.5s forwards;
+        }
+
+        @keyframes flicker {
+            0% { transform: translateX(-50%) scaleY(1); }
+            100% { transform: translateX(-50%) scaleY(1.1); }
+        }
+
+        @keyframes blowOut {
+            0% { transform: translateX(-50%) scale(1); opacity: 1; }
+            100% { transform: translateX(-50%) scale(0); opacity: 0; }
+        }
+
+        .message-card {
+            background: rgba(10, 10, 10, 0.9);
+            border-radius: 20px;
+            padding: 40px;
+            margin: 40px auto;
+            max-width: 700px;
+            box-shadow: 
+                0 0 20px #f10404,
+                0 0 40px #ff00ff,
+                0 10px 30px rgba(255, 0, 255, 0.5);
+            animation: fadeInUp 2s ease-out;
+            border: 3px solid #ff00ff;
+        }
+
+        .message-card h2 {
+            color: #00ffff;
+            margin-bottom: 20px;
+            font-size: clamp(1.5rem, 4vw, 2.5rem);
+            text-align: center;
+            text-shadow: 
+                0 0 10px #00ffff,
+                0 0 20px #00ffff,
+                0 0 30px #00ffff;
+        }
+
+        .message-card p {
+            color: #fff;
+            line-height: 1.8;
+            font-size: clamp(1rem, 2vw, 1.2rem);
+            text-align: center;
+            margin-bottom: 15px;
+            text-shadow: 0 0 5px rgba(255, 255, 255, 0.5);
+        }
+
+        .balloon-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .balloon {
+            position: absolute;
+            width: 50px;
+            height: 70px;
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            animation: floatUp 8s ease-in infinite;
+        }
+
+        @keyframes floatUp {
+            0% {
+                bottom: -100px;
+                opacity: 1;
+            }
+            100% {
+                bottom: 100vh;
+                opacity: 0;
+            }
+        }
+
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            background: #f0f;
+            position: absolute;
+            animation: confettiFall 3s linear;
+            z-index: 3;
+        }
+
+        @keyframes confettiFall {
+            0% {
+                top: -10px;
+                transform: rotate(0deg);
+            }
+            100% {
+                top: 100vh;
+                transform: rotate(360deg);
+            }
+        }
+
+        .wish-button {
+            display: block;
+            margin: 30px auto;
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            background: #000;
+            color: #ff00ff;
+            border: 3px solid #ff00ff;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 
+                0 0 10px #ff00ff,
+                0 0 20px #ff0000,
+                0 0 30px #ff00ff,
+                0 5px 15px rgba(255, 0, 255, 0.5);
+            transition: all 0.3s ease;
+            font-weight: bold;
+            text-shadow: 
+                0 0 10px #ff00ff,
+                0 0 20px #ff00ff;
+        }
+
+        .wish-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 
+                0 0 20px #ff00ff,
+                0 0 40px #ff00ff,
+                0 0 60px #ff00ff,
+                0 8px 20px rgba(255, 0, 255, 0.6);
+            background: #ff00ff;
+            color: #000;
+            text-shadow: none;
+        }
+
+        .wish-button:active {
+            transform: translateY(0);
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes bounceIn {
+            0% {
+                transform: scale(0);
+                opacity: 0;
+            }
+            50% {
+                transform: scale(1.1);
+            }
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .message-card {
+                padding: 20px;
+                margin: 20px;
+            }
+
+            .cake {
+                width: 150px;
+                height: 200px;
+            }
+
+            .cake-layer {
+                height: 50px;
+            }
+
+            .layer-2 {
+                bottom: 45px;
+            }
+
+            .layer-3 {
+                bottom: 90px;
+            }
+
+            .candle {
+                top: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="balloon-container" id="balloons"></div>
+
+    <div class="container">
+        <header>
+            <h1>🎊 Happy Birthday! 🎊</h1>
+            <p class="subtitle">Amit</p>
+        </header>
+
+        <div class="cake-section">
+            <div class="cake" id="cake">
+                <div class="cake-layer layer-3"></div>
+                <div class="cake-layer layer-2"></div>
+                <div class="cake-layer layer-1"></div>
+                <div class="candle">
+                    <div class="flame" id="flame"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="message-card">
+            <h2>🎉 Special Wishes for You! 🎉</h2>
+            <p>Dear Amit,</p>
+            <p>On this special day, I wish you all the happiness in the world! May this year bring you countless moments of joy, success, and unforgettable memories.</p>
+            <p>May all your dreams come true and may you continue to shine bright in everything you do!</p>
+            <p>Here's to another amazing year of your life! 🎂✨</p>
+            <p><strong>Happy Birthday, Amit! 🎈</strong></p>
+        </div>
+
+        <button class="wish-button" id="celebrateBtn">🎉 Celebrate! 🎉</button>
+    </div>
+
+    <script>
+        // Balloon animation
+        function createBalloon() {
+            const balloon = document.createElement('div');
+            balloon.className = 'balloon';
+            const colors = ['#ff00ff', '#00ffff', '#ffff00', '#ff0080', '#00ff00', '#ff6600', '#ff0000'];
+            const color = colors[Math.floor(Math.random() * colors.length)];
+            balloon.style.background = color;
+            balloon.style.boxShadow = `0 0 20px ${color}, 0 0 40px ${color}`;
+            balloon.style.left = Math.random() * 100 + '%';
+            balloon.style.animationDuration = (Math.random() * 3 + 5) + 's';
+            balloon.style.animationDelay = Math.random() * 2 + 's';
+            document.getElementById('balloons').appendChild(balloon);
+
+            setTimeout(() => {
+                balloon.remove();
+            }, 10000);
+        }
+
+        // Create balloons periodically
+        setInterval(createBalloon, 800);
+
+        // Confetti animation
+        function createConfetti() {
+            const colors = ['#ffffff', '#00ffff', '#ffff00', '#ffffff', '#00ff00', '#ff6600', '#ff0000'];
+            for (let i = 0; i < 100; i++) {
+                setTimeout(() => {
+                    const confetti = document.createElement('div');
+                    confetti.className = 'confetti';
+                    confetti.style.left = Math.random() * 100 + '%';
+                    const color = colors[Math.floor(Math.random() * colors.length)];
+                    confetti.style.background = color;
+                    confetti.style.boxShadow = `0 0 10px ${color}`;
+                    confetti.style.animationDelay = Math.random() * 0.5 + 's';
+                    confetti.style.animationDuration = (Math.random() * 2 + 2) + 's';
+                    document.body.appendChild(confetti);
+
+                    setTimeout(() => {
+                        confetti.remove();
+                    }, 4000);
+                }, i * 30);
+            }
+        }
+
+        // Candle blow out
+        const cake = document.getElementById('cake');
+        const flame = document.getElementById('flame');
+        let isBlown = false;
+
+        cake.addEventListener('click', () => {
+            if (!isBlown) {
+                flame.classList.add('blown');
+                isBlown = true;
+                createConfetti();
+                
+                setTimeout(() => {
+                    alert('🎉 Make a wish, Amit! 🎉');
+                }, 500);
+            }
+        });
+
+        // Celebrate button
+        let isPlaying = false;
+        let flashInterval;
+        const audio = new Audio();
+        
+        // Using a local audio file - make sure to place your birthday song in the same folder as this HTML file
+        // Supported formats: .mp3, .wav, .ogg
+        // Name your audio file 'birthday-song.mp3' or update the filename below
+        audio.src = 'birthday-song.mp3';
+        audio.loop = true;
+        
+        document.getElementById('celebrateBtn').addEventListener('click', () => {
+            createConfetti();
+            if (!isBlown) {
+                flame.classList.add('blown');
+                isBlown = true;
+            }
+            
+            // Toggle music and flashing
+            if (!isPlaying) {
+                audio.play().catch(e => {
+                    console.log('Audio play failed:', e);
+                    alert('Click the button again to start the music!');
+                });
+                startFlashing();
+                document.getElementById('celebrateBtn').textContent = '🎉 Stop Celebration 🎉';
+                isPlaying = true;
+            } else {
+                audio.pause();
+                audio.currentTime = 0;
+                stopFlashing();
+                document.getElementById('celebrateBtn').textContent = '🎉 Celebrate! 🎉';
+                isPlaying = false;
+            }
+        });
+        
+        function startFlashing() {
+            const flashClasses = ['flash-1', 'flash-2', 'flash-3', 'flash-4'];
+            let currentIndex = 0;
+            
+            flashInterval = setInterval(() => {
+                // Remove all flash classes
+                flashClasses.forEach(cls => document.body.classList.remove(cls));
+                
+                // Add random flash class
+                currentIndex = Math.floor(Math.random() * flashClasses.length);
+                document.body.classList.add(flashClasses[currentIndex]);
+                
+                // Create extra confetti during flashing
+                if (Math.random() > 0.7) {
+                    createConfetti();
+                }
+            }, 300);
+        }
+        
+        function stopFlashing() {
+            clearInterval(flashInterval);
+            const flashClasses = ['flash-1', 'flash-2', 'flash-3', 'flash-4'];
+            flashClasses.forEach(cls => document.body.classList.remove(cls));
+            document.body.style.background = '#0a0a0a';
+        }
+
+        // Initial balloon creation
+        for (let i = 0; i < 5; i++) {
+            setTimeout(createBalloon, i * 300);
+        }
+    </script>
+</body>
+</html>
